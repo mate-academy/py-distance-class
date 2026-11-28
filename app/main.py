@@ -27,13 +27,13 @@ class Distance:
 
     def __mul__(self, other: int | float) -> Distance:
         if not isinstance(other, int | float):
-            raise NotImplemented
+            return NotImplemented
 
         return Distance(self.km * other)
 
     def __truediv__(self, other: int | float) -> Distance:
         if not isinstance(other, int | float):
-            raise NotImplemented
+            return NotImplemented
 
         return Distance(round((self.km / other), 2))
 
