@@ -1,6 +1,6 @@
-
 from __future__ import annotations
 
+from types import NotImplementedType
 from typing import Any
 
 
@@ -22,56 +22,68 @@ class Distance:
             return other
         return None
 
-    def __add__(self, other: Any) -> Distance:
+    def __add__(
+        self, other: Distance | int | float
+    ) -> Distance | NotImplementedType:
         value = self._extract_value(other)
         if value is None:
             return NotImplemented
         return Distance(self.km + value)
 
-    def __iadd__(self, other: Any) -> Distance:
+    def __iadd__(
+        self, other: Distance | int | float
+    ) -> Distance | NotImplementedType:
         value = self._extract_value(other)
         if value is None:
             return NotImplemented
         self.km += value
         return self
 
-    def __mul__(self, other: Any) -> Distance:
+    def __mul__(self, other: int | float) -> Distance | NotImplementedType:
         if isinstance(other, (int, float)) and not isinstance(other, bool):
             return Distance(self.km * other)
         return NotImplemented
 
-    def __truediv__(self, other: Any) -> Distance:
+    def __truediv__(self, other: int | float) -> Distance | NotImplementedType:
         if isinstance(other, (int, float)) and not isinstance(other, bool):
             if other == 0:
                 raise ZeroDivisionError("Cannot divide distance by zero.")
             return Distance(round(self.km / other, 2))
         return NotImplemented
 
-    def __lt__(self, other: Any) -> bool:
+    def __lt__(
+        self, other: Distance | int | float
+    ) -> bool | NotImplementedType:
         value = self._extract_value(other)
         if value is None:
             return NotImplemented
         return self.km < value
 
-    def __gt__(self, other: Any) -> bool:
+    def __gt__(
+        self, other: Distance | int | float
+    ) -> bool | NotImplementedType:
         value = self._extract_value(other)
         if value is None:
             return NotImplemented
         return self.km > value
 
-    def __eq__(self, other: Any) -> bool:
+    def __eq__(self, other: object) -> bool:
         value = self._extract_value(other)
         if value is None:
             return False
         return self.km == value
 
-    def __le__(self, other: Any) -> bool:
+    def __le__(
+        self, other: Distance | int | float
+    ) -> bool | NotImplementedType:
         value = self._extract_value(other)
         if value is None:
             return NotImplemented
         return self.km <= value
 
-    def __ge__(self, other: Any) -> bool:
+    def __ge__(
+        self, other: Distance | int | float
+    ) -> bool | NotImplementedType:
         value = self._extract_value(other)
         if value is None:
             return NotImplemented
