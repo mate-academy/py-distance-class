@@ -13,17 +13,17 @@ class Distance:
 
     def __add__(self, other: int | float | Distance) -> Distance:
         value = self._value(other)
-        return Distance(round(self.km + value, 12))
+        return Distance(self.km + value)
 
     def __iadd__(self, other: int | float | Distance) -> Distance:
         value = self._value(other)
-        self.km = round(self.km + value, 12)
+        self.km = self.km + value
         return self
 
     def __mul__(self, other: int | float) -> Distance:
         if not isinstance(other, (int, float)):
             raise TypeError("Distance can only be multiplied by a number")
-        return Distance(round(self.km * other, 12))
+        return Distance(round(self.km * other, 2))
 
     def __truediv__(self, other: int | float) -> Distance:
         if not isinstance(other, (int, float)):
