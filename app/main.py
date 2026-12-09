@@ -34,7 +34,7 @@ class Distance:
         other_km = other.km if isinstance(other, Distance) else other
         return self.km < other_km
 
-    def __gt__(self, other: Union[Distance,int, float]) -> bool:
+    def __gt__(self, other: Union[Distance, int, float]) -> bool:
         other_km = other.km if isinstance(other, Distance) else other
         return self.km > other_km
 
