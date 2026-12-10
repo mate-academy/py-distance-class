@@ -2,7 +2,7 @@ class Distance:
     def __init__(self, km: float) -> None:
         self.km = km
 
-    def __add__(self, other: "Distance") -> "Distance":
+    def __add__(self, other: "Distance | int | float") -> "Distance":
         if isinstance(other, Distance):
             new_km = self.km + other.km
         else:
@@ -15,47 +15,40 @@ class Distance:
     def __repr__(self) -> str:
         return f"Distance(km={self.km})"
 
-    def __iadd__(self, other: float) -> "Distance":
+    def __iadd__(self, other: "Distance | int | float") -> "Distance":
         if isinstance(other, Distance):
             self.km += other.km
         else:
             self.km += other
         return self
 
-    def __mul__(self, other: int) -> "Distance":
-        new_km = self.km * other
-        return Distance(new_km)
+    def __mul__(self, other: "int | float") -> "Distance":
+        return Distance(self.km * other)
 
-    def __truediv__(self, number: float) -> "Distance":
-        new_km = round(self.km / number, 2)
-        return Distance(new_km)
+    def __truediv__(self, number: "int | float") -> "Distance":
+        return Distance(round(self.km / number, 2))
 
-    def __lt__(self, other: "Distance") -> bool:
+    def __lt__(self, other: "Distance | int | float") -> bool:
         if isinstance(other, Distance):
             return self.km < other.km
-        else:
-            return self.km < other
+        return self.km < other
 
-    def __gt__(self, other: "Distance") -> bool:
+    def __gt__(self, other: "Distance | int | float") -> bool:
         if isinstance(other, Distance):
             return self.km > other.km
-        else:
-            return self.km > other
+        return self.km > other
 
-    def __le__(self, other: "Distance") -> bool:
+    def __le__(self, other: "Distance | int | float") -> bool:
         if isinstance(other, Distance):
             return self.km <= other.km
-        else:
-            return self.km <= other
+        return self.km <= other
 
-    def __ge__(self, other: "Distance") -> bool:
+    def __ge__(self, other: "Distance | int | float") -> bool:
         if isinstance(other, Distance):
             return self.km >= other.km
-        else:
-            return self.km >= other
+        return self.km >= other
 
-    def __eq__(self, other: "Distance") -> bool:
+    def __eq__(self, other: "Distance | int | float") -> bool:
         if isinstance(other, Distance):
             return self.km == other.km
-        else:
-            return self.km == other
+        return self.km == other
