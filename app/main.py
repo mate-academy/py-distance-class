@@ -44,4 +44,3 @@ class Distance:
 
     def __ge__(self, other: Distance | int | float) -> bool:
         return self.km >= self._to_km(other)
-    
