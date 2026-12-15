@@ -33,27 +33,27 @@ class Distance:
         result = round(self.km / other, 2)
         return Distance(result)
 
-    def __gt__(self, other : int) -> bool:
+    def __gt__(self, other : int | float | Distance) -> bool:
         if isinstance(other, Distance):  # Other is either object or int
             other = other.km
         return self.km > other
 
-    def __lt__(self, other : int) -> bool:
+    def __lt__(self, other : int | float | Distance) -> bool:
         if isinstance(other, Distance):  # Other is either object or int
             other = other.km
         return self.km < other
 
-    def __eq__(self, other : int) -> bool:
+    def __eq__(self, other : int | float | Distance) -> bool:
         if isinstance(other, Distance):  # Other is either object or int
             other = other.km
         return self.km == other
 
-    def __le__(self, other : int) -> bool:
+    def __le__(self, other : int | float | Distance) -> bool:
         if isinstance(other, Distance):  # Other is either object or int
             other = other.km
         return self.km <= other
 
-    def __ge__(self, other : int) -> bool:
+    def __ge__(self, other : int | float | Distance) -> bool:
         if isinstance(other, Distance):  # Other is either object or int
             other = other.km
         return self.km >= other
