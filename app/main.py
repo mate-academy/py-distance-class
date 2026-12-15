@@ -4,10 +4,10 @@ from __future__ import annotations
 
 
 class Distance:
-    def __init__(self, km : int) -> None:
+    def __init__(self, km : int | float) -> None:
         self.km = km
 
-    def __add__(self, other : int) -> int:
+    def __add__(self, other : int | float | Distance) -> Distance:
         if isinstance(other, Distance):  # Other is either object or int
             other = other.km
         result = self.km + other
@@ -19,17 +19,17 @@ class Distance:
     def __repr__(self) -> str:
         return f"Distance(km={self.km})"
 
-    def __iadd__(self, other : int) -> int:
+    def __iadd__(self, other : int | float | Distance) -> Distance:
         if isinstance(other, Distance):  # Other is either object or int
             other = other.km
         self.km = self.km + other
         return self
 
-    def __mul__(self, other : int) -> int:
+    def __mul__(self, other : int | float) -> Distance:
         result = self.km * other
         return Distance(result)
 
-    def __truediv__(self, other : float) -> float:
+    def __truediv__(self, other : int | float) -> Distance:
         result = round(self.km / other, 2)
         return Distance(result)
 
