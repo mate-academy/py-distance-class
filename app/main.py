@@ -27,15 +27,11 @@ class Distance:
         self.km += self._get_km(other)
         return self
 
-    def __mul__(self, other: Distance | int | float) -> Distance | None:
-        if isinstance(other, Distance):
-            return None
+    def __mul__(self, other: int | float) -> Distance:
         km = self.km * other
         return Distance(km)
 
-    def __truediv__(self, other: Distance | int | float) -> Distance | None:
-        if isinstance(other, Distance):
-            return None
+    def __truediv__(self, other: int | float) -> Distance:
         km = round(self.km / other, 2)
         return Distance(km)
 
