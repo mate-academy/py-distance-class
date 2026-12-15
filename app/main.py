@@ -35,17 +35,17 @@ class Distance:
         km = round(self.km / other, 2)
         return Distance(km)
 
-    def __lt__(self, other: "Distance" | int | float) -> bool:
+    def __lt__(self, other: Distance | int | float) -> bool:
         return self.km < self._get_km(other)
 
-    def __gt__(self, other: "Distance" | int | float) -> bool:
+    def __gt__(self, other: Distance | int | float) -> bool:
         return self.km > self._get_km(other)
 
-    def __eq__(self, other: "Distance" | int | float) -> bool:
+    def __eq__(self, other: Distance | int | float) -> bool:
         return self.km == self._get_km(other)
 
-    def __le__(self, other: "Distance" | int | float) -> bool:
+    def __le__(self, other: Distance | int | float) -> bool:
         return self.km <= self._get_km(other)
 
-    def __ge__(self, other: "Distance" | int | float) -> bool:
+    def __ge__(self, other: Distance | int | float) -> bool:
         return self.km >= self._get_km(other)
