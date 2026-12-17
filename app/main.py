@@ -25,6 +25,7 @@ class Distance:
             other_km = other
         self.km += other_km
         return self
+
     def __mul__(self, other: int | float) -> Distance:
         return Distance(self.km * other)
 
