@@ -85,7 +85,7 @@ print(distance <= Distance(49))  # False
 print(distance >= Distance(50)) # True
 print(distance)
 
-distance < 60  # True  # distance.km < 60 == True
+distance < 60  # True   # distance.km < 60 == True
 distance > 120  # False
 distance == 100  # False
 distance <= 49  # False
