@@ -1,6 +1,6 @@
 
 class Distance:
-    def __init__(self, km : int):
+    def __init__(self, km : int | float):
         self.km = km
 
     def __str__(self):
@@ -44,3 +44,49 @@ class Distance:
         value = other.km if isinstance(other, Distance) else other
         return self.km >= value
 
+
+# test: __init__ , __repr__
+distance = Distance(20)
+print(distance)
+print(repr(distance))
+
+# test: __add__
+distance1 = Distance(20)
+distance2 = Distance(30)
+distance3 = distance1 + distance2
+print(distance3)
+
+# test: __iadd__
+distance1 = Distance(20)
+distance2 = distance1 + 25
+print(distance2)
+
+distance1 = Distance(20)
+distance2 = Distance(35)
+distance1 += distance2
+print(distance1)
+
+# test: __mul__
+distance1 = Distance(20)
+distance2 = distance1 * 4
+print(distance2)
+
+# test: __truediv__
+distance1 = Distance(20)
+distance2 = distance1 / 7
+print(distance2)
+
+# test __lt__, __gt__, __eq__, __le__, __ge__
+distance = Distance(50)
+print(distance < Distance(60))  # True  # distance.km < 60 == True
+print(distance > Distance(120))  # False
+print(distance == Distance(100))  # False
+print(distance <= Distance(49))  # False
+print(distance >= Distance(50)) # True
+print(distance)
+
+distance < 60  # True   # distance.km < 60 == True
+distance > 120  # False
+distance == 100  # False
+distance <= 49  # False
+distance >= 50  # True
