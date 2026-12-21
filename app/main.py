@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from types import NotImplementedType
 from typing import Union
 
 
@@ -38,7 +39,7 @@ class Distance:
     def __gt__(self, other: Union[Distance, int, float]) -> bool:
         return self.km > self._get_km(other)
 
-    def __eq__(self, other: object) -> bool:
+    def __eq__(self, other: object) -> Union[bool, NotImplementedType]:
         if not isinstance(other, (Distance, int, float)):
             return NotImplemented
         return self.km == self._get_km(other)
