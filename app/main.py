@@ -1,15 +1,41 @@
 class Distance:
-    def __init__(self, km: float = 0) -> None:
+    def __init__(self, km: float) -> None:
         self.km = km
 
-    @classmethod
-    def from_miles(cls, miles: float):
-        return cls(miles * 1.609)
+    def __str__(self) -> str:
+        return f"Distance: {self.km} kilometers."
+
+    def __repr__(self) -> str:
+        return f"Distance(km={self.km})"
 
     @staticmethod
-    def miles_to_km(miles: float) -> float:
-        return miles * 1.609
+    def _value(other) -> float:
+        return other.km if isinstance(other, Distance) else other
 
-    @staticmethod
-    def km_to_miles(km: float) -> float:
-        return km / 1.609
+    def __add__(self, other):
+        return Distance(self.km + self._value(other))
+
+    def __iadd__(self, other):
+        self.km += self._value(other)
+        return self
+
+    def __mul__(self, other):
+        return Distance(self.km * self._value(other))
+
+    def __truediv__(self, other):
+        return Distance(round(self.km / self._value(other), 2))
+
+    def __lt__(self, other) -> bool:
+        return self.km < self._value(other)
+
+    def __gt__(self, other) -> bool:
+        return self.km > self._value(other)
+
+    def __eq__(self, other) -> bool:
+        return self.km == self._value(other)
+
+    def __le__(self, other) -> bool:
+        return self.km <= self._value(other)
+
+    def __ge__(self, other) -> bool:
+        return self.km >= self._value(other)
