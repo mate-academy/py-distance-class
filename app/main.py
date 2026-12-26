@@ -9,33 +9,33 @@ class Distance:
         return f"Distance(km={self.km})"
 
     @staticmethod
-    def _value(other) -> float:
+    def _value(other: "Distance | float") -> float:
         return other.km if isinstance(other, Distance) else other
 
-    def __add__(self, other):
+    def __add__(self, other: "Distance | float") -> "Distance":
         return Distance(self.km + self._value(other))
 
-    def __iadd__(self, other):
+    def __iadd__(self, other: "Distance | float") -> "Distance":
         self.km += self._value(other)
         return self
 
-    def __mul__(self, other):
-        return Distance(self.km * self._value(other))
+    def __mul__(self, other: float) -> "Distance":
+        return Distance(self.km * other)
 
-    def __truediv__(self, other):
-        return Distance(round(self.km / self._value(other), 2))
+    def __truediv__(self, other: float) -> "Distance":
+        return Distance(round(self.km / other, 2))
 
-    def __lt__(self, other) -> bool:
+    def __lt__(self, other: "Distance | float") -> bool:
         return self.km < self._value(other)
 
-    def __gt__(self, other) -> bool:
+    def __gt__(self, other: "Distance | float") -> bool:
         return self.km > self._value(other)
 
-    def __eq__(self, other) -> bool:
+    def __eq__(self, other: "Distance | float") -> bool:
         return self.km == self._value(other)
 
-    def __le__(self, other) -> bool:
+    def __le__(self, other: "Distance | float") -> bool:
         return self.km <= self._value(other)
 
-    def __ge__(self, other) -> bool:
+    def __ge__(self, other: "Distance | float") -> bool:
         return self.km >= self._value(other)
