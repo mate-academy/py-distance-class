@@ -29,7 +29,7 @@ class Distance:
             return Distance(self.km * other_km)
         return NotImplemented
 
-    def __truediv__(self, other_km: int) -> Self:
+    def __truediv__(self, other_km: int | float) -> Self:
         if isinstance(other_km, int | float):
             return Distance(round(self.km / other_km, 2))
         return NotImplemented
