@@ -12,11 +12,10 @@ class Distance:
     def __repr__(self) -> str:
         return f"Distance(km={self.km})"
 
-    def __add__(self, other: Self) -> Self:
+    def __add__(self, other: Self | float | int) -> Self:
         if isinstance(other, Distance):
             return Distance(self.km + other.km)
-        else:
-            return Distance(self.km + other)
+        return Distance(self.km + other)
 
     def __iadd__(self, other: Self | int | float) -> Self:
         if isinstance(other, Distance):
@@ -35,32 +34,32 @@ class Distance:
             return Distance(round(self.km / other_km, 2))
         return NotImplemented
 
-    def __lt__(self, other: Self) -> bool:
+    def __lt__(self, other: Self | float | int) -> bool:
         if isinstance(other, Distance):
             return self.km < other.km
         return self.km < other
 
-    def __le__(self, other: Self) -> bool:
+    def __le__(self, other: Self | float | int) -> bool:
         if isinstance(other, Distance):
             return self.km <= other.km
         return self.km <= other
 
-    def __gt__(self, other: Self) -> bool:
+    def __gt__(self, other: Self | float | int) -> bool:
         if isinstance(other, Distance):
             return self.km > other.km
         return self.km > other
 
-    def __ge__(self, other: Self) -> bool:
+    def __ge__(self, other: Self | float | int) -> bool:
         if isinstance(other, Distance):
             return self.km >= other.km
         return self.km >= other
 
-    def __eq__(self, other: Self) -> bool:
+    def __eq__(self, other: Self | float | int) -> bool:
         if isinstance(other, Distance):
             return self.km == other.km
         return self.km == other
 
-    def __ne__(self, other: Self) -> bool:
+    def __ne__(self, other: Self | float | int) -> bool:
         if isinstance(other, Distance):
             return self.km != other.km
         return self.km != other
